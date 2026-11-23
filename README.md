@@ -37,8 +37,9 @@ the house that stays.
 composer require omnipack/agenda
 ```
 
-Under Symfony it runs on the core's Symfony host: Composer brings `omnisense/omnibase` 7.0 and
-`omnibridge/symfony` with it; `config/bundles.php` registers the core's bundle before this one
+Under Symfony it runs on the core's Symfony host: Composer brings `omnisense/omnibase` 7.2 and
+`omnibridge/symfony` 3.2 with it, and no Doctrine package - the persistence is the site's choice,
+`omnibridge/doctrine` (with Doctrine's ORM) or `omnibridge/eloquent`; `config/bundles.php` registers the core's bundle before this one
 (see the core's README for the other bundles a site usually adds):
 
 ```php
@@ -85,7 +86,8 @@ agenda:
     show_past: true             # the past dates, folded under the ones to come
 ```
 
-Then `bin/console doctrine:migrations:diff && bin/console doctrine:migrations:migrate`
+Then `bin/console doctrine:migrations:diff && bin/console doctrine:migrations:migrate` (on Eloquent,
+`bin/console omnibridge:schema:create`)
 and `bin/console assets:install` (the stylesheet lives in `public/css/agenda.css`).
 
 ## Routes

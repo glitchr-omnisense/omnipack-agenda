@@ -7,13 +7,19 @@ order: 10
 
 ## Requirements
 
-What `composer.json` requires: PHP 8.2 or later, `doctrine/orm` 2.15 or 3,
-`omnisense/omnibase` 7.0 or later 7.x, `omnibridge/symfony` 3.0 or later, `omnipack/admin` 2.x,
-`doctrine/doctrine-bundle` 2.13 or 3,
+What `composer.json` requires: PHP 8.2 or later, `omnisense/omnibase` 7.2 or later 7.x, `omnibridge/symfony` 3.2 or later, `omnipack/admin` 2.x,
 `twig/intl-extra` 3 (the templates' date filters), and `symfony/config`, `console`,
 `dependency-injection`, `form`, `http-client` (reading the calendars), `http-kernel`,
 `security-bundle` and `string` 6, 7 or 8. It suggests omnipack/newsletter: the coming dates in
 its monthly digest.
+
+## The persistence
+
+Since 2.2 the bundle requires no Doctrine package: the persistence is the site's choice. With
+`omnibridge/doctrine` (the site requires `doctrine/orm` and `doctrine/doctrine-bundle` itself), the tables come
+from a migration; with `omnibridge/eloquent`, from the entities' description - `bin/console omnibridge:schema:create`
+on an empty database, `bin/console omnibridge:schema:update --force` after an upgrade. The entities (`src/Entity`) are
+found by themselves on either.
 
 ## The bundle
 

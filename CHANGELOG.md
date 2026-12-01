@@ -2,6 +2,9 @@
 
 ## 2.2.0
 
+- The back office's actions are pages of their own (omnipack/admin 2.2's `#[CrudAction]`, required):
+  `Controller\Admin\Event\Duplicate`, `Sync` and `Venue\Merge`, each with the services it uses.
+  `VenueCrudController::setAgendaTranslator()` is gone. Routes, addresses, tokens and permissions unchanged.
 Doctrine is the site's choice: the bundle requires no Doctrine package and runs on omnibridge/eloquent as on
 omnibridge/doctrine (omnisense/omnibase 7.2, omnibridge/symfony 3.2). Nothing changes in its code.
 

@@ -2,7 +2,6 @@
 
 namespace Base\Agenda\Controller\Admin\Crud;
 
-use Base\Admin\Attribute\AdminAction;
 use Base\Admin\Attribute\OpenToAdmins;
 use Base\Admin\Config\Action;
 use Base\Admin\Config\Actions;
@@ -24,7 +23,6 @@ use Base\Field\StateField;
 use Base\Field\TextareaField;
 use Base\Field\TextField;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
-use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\Service\Attribute\Required;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -132,32 +130,5 @@ class EventCrudController extends AbstractCrudController
         }
 
         return $event;
-    }
-
-    /** A copy of the date, a draft, to set the next one of a tour: same venue, same programme. */
-    #[AdminAction('/{entityId}/duplicate')]
-    public function duplicate(string $entityId): Response
-    {
-        /** @var Event $event */
-        $event = $this->findEntity($entityId);
-        $copy = $event->duplicate(' ('.$this->translator->trans('admin.event.copy', [], 'agenda').')');
-        $this->unitOfWork->persist($copy);
-        $this->unitOfWork->flush();
-        $this->addFlash('success', '@agenda.admin.event.flash.duplicated');
-
-        return $this->redirect($this->adminUrlGenerator->setController(static::class)->setAction(Action::EDIT)->setEntityId($copy->getId())->generateUrl());
-    }
-
-    /** The calendars read now: what they would change, on the calendar page, before "Apply". */
-    #[AdminAction('/sync', methods: ['GET'])]
-    public function sync(): Response
-    {
-        if (!$this->importer->hasSources()) {
-            $this->addFlash('warning', '@agenda.admin.event.flash.no_source');
-
-            return $this->redirectToIndex();
-        }
-
-        return $this->redirectToRoute('agenda_admin_calendar', ['preview' => 1, '_fragment' => 'preview']);
     }
 }

@@ -46,7 +46,7 @@ final class OpenToAdminsTest extends KernelTestCase
     }
 
     /**
-     * Each screen, its own actions (#[AdminAction]), and whether records are created there.
+     * Each screen, its own actions (#[CrudAction]), and whether records are created there.
      *
      * @return iterable<string, array{class-string<AbstractCrudController>, list<string>, bool}>
      */
